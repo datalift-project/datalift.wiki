@@ -41,15 +41,15 @@ Below is an example of Datalift main configuration file implementing the default
 The ${} annotation is a variable reference where is either a Java property defined in the same file or a Java system property (e.g. defined using 
 the -D option in the Java VM command line arguments).
 
-Warning: Prior the first user access to the Datalift application, please make sure that the RDF repositories declared in the Datalift configuration exist.
+**Warning**: Prior the first user access to the Datalift application, please make sure that the RDF repositories declared in the Datalift configuration exist.
 
-Notes about OpenRDF Sesame:
+_Notes about OpenRDF Sesame:_
 
-    OpenRDF Sesame allows specifying the directory where the data of the RDF repositories are persisted to by pointing the Java VM system property info.aduna.platform.appdata.basedir to desired location.
-    The OpenRDF Workbench application (e.g. http://localhost:8080/openrdf-workbench/) is the easiest way to manage (create, delete, clear...) OpenRDF Sesame RDF repositories.
-    In a production environment, none of the OpenRDF web applications (openrdf-workbench and openrdf-sesame) should be made publicly accessible. These URLs should be blocked by the front web server (Apache HTTP server, Microsoft IIS...).
+* OpenRDF Sesame allows specifying the directory where the data of the RDF repositories are persisted to by pointing the Java VM system property `info.aduna.platform.appdata.basedir` to desired location.
+* The OpenRDF Workbench application (e.g. http://localhost:8080/openrdf-workbench/) is the easiest way to manage (create, delete, clear...) OpenRDF Sesame RDF repositories.
+* In a production environment, none of the OpenRDF web applications (openrdf-workbench and openrdf-sesame) should be made publicly accessible. These URLs should be blocked by the front web server (Apache HTTP server, Microsoft IIS...).
 
 Once the application deployed and the application server successfully started, the following URL should be available:
 
-    /datalift/sparql: the SPARQL endpoint HTML front end
-    /datalift/project: the project manager user interface
+* `/datalift/sparql: the SPARQL endpoint HTML front end`
+* `/datalift/project: the project manager user interface`
