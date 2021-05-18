@@ -53,3 +53,18 @@ Once the application deployed and the application server successfully started, t
 
 * `/datalift/sparql: the SPARQL endpoint HTML front end`
 * `/datalift/project: the project manager user interface`
+
+## Security
+
+Both authentication and access control are handled by the Apache Shiro security framework (http://shiro.apache.org/). Datalift generates the Shiro configuration at start-up from the module security requirements.
+
+In order to support easily adapting the security configuration to the user's environment, all properties in the Datalift configuration file (`datalift-application.properties`) the names of which begin with `*Realm`, `*Matcher` or `securityManager` (“*” meaning any string) are directly copied into the Shiro configuration. Please refer to Shiro documentation (http://shiro.apache.org/documentation.html) for how to customize Shiro configuration. The default Shiro configuration properties are:
+
+    # Use simple properties file-based authentication for tests
+    propertiesRealm = org.apache.shiro.realm.text.PropertiesRealm
+    propertiesRealm.resourcePath = ${datalift.home}/conf/datalift-users.properties
+
+This default configuration is suitable for test purposes as it relies on a list of user names stored in a text file with passwords stored in clear text: `${datalift.home}/conf/datalift-users.properties`. By default, it contains a single user (`datalift`, password: `test`). As this file is monitored by Shiro, it is possible to add and remove users or change user passwords without restarting the application.
+Stand-alone Deployment
+
+In addition to the server deployment using a JEE web application container, Datalift comes with a wrapper application that allows running it as a stand-alone application on any laptop or desktop computer (running Mac OS X, Linux or Windows). It includes the OpenRDF Sesame 2 RDF stores 
