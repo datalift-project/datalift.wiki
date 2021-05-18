@@ -2,7 +2,7 @@ Datalift is an open source platform. Please register to the user list, so you ca
 
 **Download and installation, code**
 
-* [abc](https://github.com/datalift-project/datalift/wiki/Platform-installation)
+* [Platform installation](https://github.com/datalift-project/datalift/wiki/Platform-installation)
 * API
 
 **Documentations**
