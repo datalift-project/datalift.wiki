@@ -56,9 +56,9 @@ Once the application deployed and the application server successfully started, t
 
 ## Security
 
-Both authentication and access control are handled by the Apache Shiro security framework (http://shiro.apache.org/). Datalift generates the Shiro configuration at start-up from the module security requirements.
+Both authentication and access control are handled by the Apache Shiro security framework ([http://shiro.apache.org/](http://shiro.apache.org/)). Datalift generates the Shiro configuration at start-up from the module security requirements.
 
-In order to support easily adapting the security configuration to the user's environment, all properties in the Datalift configuration file (`datalift-application.properties`) the names of which begin with `*Realm`, `*Matcher` or `securityManager` (“*” meaning any string) are directly copied into the Shiro configuration. Please refer to Shiro documentation (http://shiro.apache.org/documentation.html) for how to customize Shiro configuration. The default Shiro configuration properties are:
+In order to support easily adapting the security configuration to the user's environment, all properties in the Datalift configuration file (`datalift-application.properties`) the names of which begin with `*Realm`, `*Matcher` or `securityManager` (“*” meaning any string) are directly copied into the Shiro configuration. Please refer to Shiro documentation ([http://shiro.apache.org/documentation.html](http://shiro.apache.org/documentation.html)) for how to customize Shiro configuration. The default Shiro configuration properties are:
 
     # Use simple properties file-based authentication for tests
     propertiesRealm = org.apache.shiro.realm.text.PropertiesRealm
