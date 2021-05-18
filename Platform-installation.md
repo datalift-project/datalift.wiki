@@ -65,6 +65,26 @@ In order to support easily adapting the security configuration to the user's env
     propertiesRealm.resourcePath = ${datalift.home}/conf/datalift-users.properties
 
 This default configuration is suitable for test purposes as it relies on a list of user names stored in a text file with passwords stored in clear text: `${datalift.home}/conf/datalift-users.properties`. By default, it contains a single user (`datalift`, password: `test`). As this file is monitored by Shiro, it is possible to add and remove users or change user passwords without restarting the application.
-Stand-alone Deployment
 
-In addition to the server deployment using a JEE web application container, Datalift comes with a wrapper application that allows running it as a stand-alone application on any laptop or desktop computer (running Mac OS X, Linux or Windows). It includes the OpenRDF Sesame 2 RDF stores 
+# Stand-alone Deployment
+
+In addition to the server deployment using a JEE web application container, Datalift comes with a wrapper application that allows running it as a stand-alone application on any laptop or desktop computer (running Mac OS X, Linux or Windows). It includes the OpenRDF Sesame 2 RDF stores
+Compilation v0.7.1 or superior
+
+The wrapper application is located in the wrapper directory of the Datalift source distribution. Running the ant command (see section 1.1) in this directory generates a native application for all supported platforms. To generate the wrapper application for a single platform, use ant dist-mac (Mac OS X) or ant dist-windows (Linux and Windows), or and diet-gen (generic binary distribution.
+
+Hint: Do the following to have the precise location of the build file in your system.
+
+$ cd wrapper
+$ ant -projecthelp
+
+Once the wrapper compiled, running it starts a Datalift instance for the current user and displays the welcome page (the SPARQL endpoint) in the user's preferred web browser. The wrapper application defines a list of Datalift modules to include in the distribution. By default, these modules are: the SPARQL endpoint, the project manager and the simple converters. To change this list, create a text file named build.properties in the wrapper directory that contains, on a single line, the comma-separated list of modules to include:
+
+$ datalift.wrapper.modules = sparql-endpoint,projectmanager,simple-convert
+
+## Runtime Environment
+
+Opposite to the server deployment, the standalone deployment dispatches the Datalift runtime environment into several directory to be compliant with the expected application file layout of the hosting operating system. This directory structure is automatically created the first time a user starts the application. It includes directories (such as modules and webapps, see below) that allow the user to deploy additional modules or JEE web applications. As for the server deployment, the user can edit the Datalift configuration files (located in the conf directory, see below) to add RDF stores, change log settings, etc.
+Mac OS X
+
+Here are the locations of the Datalift files and directories on Mac OS X ("~" denotes the user's home directory): 
