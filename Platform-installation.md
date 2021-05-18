@@ -17,11 +17,9 @@ Note: System properties can be set when running the Java VM from the command lin
 
 Below is an example of Datalift main configuration file implementing the default runtime environment layout and defining the connection to two OpenRDF Sesame 2.x RDF stores. This configuration file assumes that the Java VM system property datalift.home is defined:
 
- ` # The directory where to look for DataLift modules`
-
- `datalift.modules.path           = ${datalift.home}/modules`
-
- `#`
+    # The directory where to look for DataLift modules
+    datalift.modules.path           = ${datalift.home}/modules
+    #
 
  `# The private and public file system storage paths`
 
