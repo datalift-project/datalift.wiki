@@ -7,15 +7,15 @@ The layout of the source root directory is the following:
 
 ## Installation
 
-At start-up, the Datalift application looks for its main configuration file datalift-application.properties in the following locations:
+At start-up, the Datalift application looks for its main configuration file `datalift-application.properties` in the following locations:
 
-* the conf sub-directory of the directory defined by the Java VM system property datalift.home;
-* the conf sub-directory of the directory defined by the environment variable DATALIFT_HOME;
+* the `conf` sub-directory of the directory defined by the Java VM system property `datalift.home`;
+* the `conf` sub-directory of the directory defined by the environment variable `DATALIFT_HOME`;
 * the Java VM classpath if none of the above property/variable is defined.
 
 Note: System properties can be set when running the Java VM from the command line using the -D option of the java command.
 
-Below is an example of Datalift main configuration file implementing the default runtime environment layout and defining the connection to two OpenRDF Sesame 2.x RDF stores. This configuration file assumes that the Java VM system property datalift.home is defined:
+Below is an example of Datalift main configuration file implementing the default runtime environment layout and defining the connection to two OpenRDF Sesame 2.x RDF stores. This configuration file assumes that the Java VM system property `datalift.home` is defined:
 
     # The directory where to look for DataLift modules
     datalift.modules.path           = ${datalift.home}/modules
@@ -39,7 +39,7 @@ Below is an example of Datalift main configuration file implementing the default
     #internal.repository.password    = 
 
 The ${} annotation is a variable reference where is either a Java property defined in the same file or a Java system property (e.g. defined using 
-the -D option in the Java VM command line arguments).
+the `-D` option in the Java VM command line arguments).
 
 **Warning**: Prior the first user access to the Datalift application, please make sure that the RDF repositories declared in the Datalift configuration exist.
 
@@ -68,23 +68,64 @@ This default configuration is suitable for test purposes as it relies on a list 
 
 # Stand-alone Deployment
 
-In addition to the server deployment using a JEE web application container, Datalift comes with a wrapper application that allows running it as a stand-alone application on any laptop or desktop computer (running Mac OS X, Linux or Windows). It includes the OpenRDF Sesame 2 RDF stores
-Compilation v0.7.1 or superior
+In addition to the server deployment using a JEE web application container, Datalift comes with a wrapper application that allows running it as a stand-alone application on any laptop or desktop computer (running Mac OS X, Linux or Windows). It includes the OpenRDF Sesame 2 RDF stores.
 
-The wrapper application is located in the wrapper directory of the Datalift source distribution. Running the ant command (see section 1.1) in this directory generates a native application for all supported platforms. To generate the wrapper application for a single platform, use ant dist-mac (Mac OS X) or ant dist-windows (Linux and Windows), or and diet-gen (generic binary distribution.
+## Compilation v0.7.1 or superior
 
-Hint: Do the following to have the precise location of the build file in your system.
+The wrapper application is located in the `wrapper` directory of the Datalift source distribution. Running the ant command (see section 1.1) in this directory generates a native application for all supported platforms. To generate the wrapper application for a single platform, use `ant dist-mac` (Mac OS X) or `ant dist-windows` (Linux and Windows), or `ant diet-gen` (generic binary distribution.
 
-$ cd wrapper
-$ ant -projecthelp
+**Hint**: Do the following to have the precise location of the build file in your system.
 
-Once the wrapper compiled, running it starts a Datalift instance for the current user and displays the welcome page (the SPARQL endpoint) in the user's preferred web browser. The wrapper application defines a list of Datalift modules to include in the distribution. By default, these modules are: the SPARQL endpoint, the project manager and the simple converters. To change this list, create a text file named build.properties in the wrapper directory that contains, on a single line, the comma-separated list of modules to include:
+    $ cd wrapper
+    $ ant -projecthelp
 
-$ datalift.wrapper.modules = sparql-endpoint,projectmanager,simple-convert
+Once the wrapper compiled, running it starts a Datalift instance for the current user and displays the welcome page (the SPARQL endpoint) in the user's preferred web browser. The wrapper application defines a list of Datalift modules to include in the distribution. By default, these modules are: the SPARQL endpoint, the project manager and the simple converters. To change this list, create a text file named `build.properties` in the wrapper directory that contains, on a single line, the comma-separated list of modules to include:
+
+    $ datalift.wrapper.modules = sparql-endpoint,projectmanager,simple-convert
 
 ## Runtime Environment
 
 Opposite to the server deployment, the standalone deployment dispatches the Datalift runtime environment into several directory to be compliant with the expected application file layout of the hosting operating system. This directory structure is automatically created the first time a user starts the application. It includes directories (such as modules and webapps, see below) that allow the user to deploy additional modules or JEE web applications. As for the server deployment, the user can edit the Datalift configuration files (located in the conf directory, see below) to add RDF stores, change log settings, etc.
-Mac OS X
+
+## Mac OS X
 
 Here are the locations of the Datalift files and directories on Mac OS X ("~" denotes the user's home directory): 
+
+    Path                                                  Purpose
+    ~/Library/Application Support/Datalift/conf           The Datalift configuration files
+    ~/Library/Application Support/Datalift/modules        User's specific Datalift modules, in addition to the ones bundled with the stand-alone application
+    ~/Library/Application Support/Datalift/repositories   The OpenRDF Sesame 2 RDF store persistent storage
+    ~/Library/Application Support/Datalift/storage        The Datalift file storage, both public and private
+    ~/Library/Application Support/Datalift/webapps        User's specific web applications the user wishes to run alongside the Datalift application
+    ~/Library/Caches/Datalift                             Temporary storage directory
+    ~/Library/Logs/Datalift                               Datalift log files 
+
+## Windows
+
+Here are the locations of the Datalift files and directories on Windows:
+
+    Path               Purpose
+    %APPDATA%\Roaming\Datalift\conf             The Datalift configuration files
+    %APPDATA%\Roaming\Datalift\modules          User's specific Datalift modules, in addition to the ones bundled with the stand-alone application
+    %APPDATA%\Roaming\Datalift\repositories     The OpenRDF Sesame 2 RDF store persistent storage
+    %APPDATA%\Roaming\Datalift\storage          The Datalift file storage, both public and private
+    %APPDATA%\Roaming\Datalift\webapps          User's specific web applications the user wishes to run alongside the Datalift application
+    %APPDATA%\Roaming\Datalift\temp             Temporary storage directorie
+    %APPDATA%\Roaming\Datalift\work             Work storage directorie
+    %APPDATA%\Roaming\Datalift\logs             Datalift log files
+
+The `%APPDATA%` environment variable usually points to the `AppData` directory located in the user's home directory (`C:\Documents and Settings\username`) but is hidden by default.
+
+## Linux
+
+Here are the locations of the Datalift files and directories on Linux ("~" denotes the user's home directory):
+
+    Path                      Purpose
+    ~/.datalift/conf          The Datalift configuration files
+    ~/.datalift/modules       User's specific Datalift modules, in addition to the ones bundled with the stand-alone application
+    ~/.datalift/repositories  The OpenRDF Sesame 2 RDF store persistent storage
+    ~/.datalift/storage       The Datalift file storage, both public and private
+    ~/.datalift/webapps       User's specific web applications the user wishes to run alongside the Datalift application
+    ~/.datalift/temp          Temporary storage directorie
+    ~/.datalift/work          Work storage directorie
+    ~/.datalift/logs          Datalift log files 
