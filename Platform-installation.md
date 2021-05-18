@@ -20,40 +20,23 @@ Below is an example of Datalift main configuration file implementing the default
     # The directory where to look for DataLift modules
     datalift.modules.path           = ${datalift.home}/modules
     #
-
- `# The private and public file system storage paths`
-
- `datalift.private.storage.path   = ${datalift.home}/storage`
-
- `datalift.public.storage.path    = ${datalift.private.storage.path}/public`
-
- `#`
-
- `# The RDF repositories`
-
- `datalift.rdf.repositories       = data, internal`
-
- `#`
-
- `data.repository.url             = \`
-
-             `http://localhost:8080/openrdf-sesame/repositories/lifted`
-
- `data.repository.default         = true`
-
- `#data.repository.username        = `
-
- `#data.repository.password        = `
-
- `#`
-
- `internal.repository.url         = \`
-
-             `http://localhost:8080/openrdf-sesame/repositories/internal`
-
- `#internal.repository.username    = `
-
- `#internal.repository.password    = `
+    # The private and public file system storage paths
+    datalift.private.storage.path   = ${datalift.home}/storage
+    datalift.public.storage.path    = ${datalift.private.storage.path}/public
+    #
+    # The RDF repositories
+    datalift.rdf.repositories       = data, internal
+    #
+    data.repository.url             = \
+           http://localhost:8080/openrdf-sesame/repositories/lifted
+    data.repository.default         = true
+    #data.repository.username        =
+    #data.repository.password        = 
+    #
+    internal.repository.url         = \
+           http://localhost:8080/openrdf-sesame/repositories/internal
+    #internal.repository.username    =
+    #internal.repository.password    = 
 
 The ${} annotation is a variable reference where is either a Java property defined in the same file or a Java system property (e.g. defined using 
 the -D option in the Java VM command line arguments).
